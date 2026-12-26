@@ -24,7 +24,7 @@
 
         public static async Task<FileManifest> Get(string versionGuid)
         {
-            string pkgManifestUrl = RobloxDeployment.GetLocation($"/{versionGuid}-rbxManifest.txt");
+            string pkgManifestUrl = RobloxDeployment.GetLocation($"/{versionGuid}/rbxManifest.txt");
             var pkgManifestData = await App.HttpClient.GetStringAsync(pkgManifestUrl);
 
             return new FileManifest(pkgManifestData);

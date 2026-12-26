@@ -12,8 +12,8 @@ namespace Bloxstrap
     /// </summary>
     public partial class App : Application
     {
-        public const string ProjectName = "Bloxstrap";
-        public const string ProjectRepository = "pizzaboxer/bloxstrap";
+        public const string ProjectName = "Hexastrap";
+        public const string ProjectRepository = "verify-stack/hexastrap";
         public const string RobloxAppName = "RobloxPlayerBeta";
 
         // used only for communicating between app and menu - use Directories.Base for anything else
@@ -213,7 +213,7 @@ namespace Bloxstrap
             }
             else if (LaunchArgs.Length > 0)
             {
-                if (LaunchArgs[0].StartsWith("roblox-player:"))
+                if (LaunchArgs[0].StartsWith("hexagon-player:"))
                 {
                     commandLine = ProtocolHandler.ParseUri(LaunchArgs[0]);
                 }

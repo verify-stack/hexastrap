@@ -86,6 +86,7 @@
             string outlog = outcon.Replace(Paths.UserProfile, "%UserProfile%");
 
             Debug.WriteLine(outcon);
+            Console.WriteLine(outcon);
             WriteToLog(outlog);
         }
 

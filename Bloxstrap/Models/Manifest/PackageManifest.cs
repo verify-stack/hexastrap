@@ -40,7 +40,7 @@ namespace Bloxstrap.Models.Manifest
                 Add(new Package
                 {
                     Name = fileName,
-                    Signature = signature,
+                    Signature = fileName, // half way changing names i just realized i can do this
                     PackedSize = packedSize,
                     Size = size
                 });
@@ -49,8 +49,10 @@ namespace Bloxstrap.Models.Manifest
 
         public static async Task<PackageManifest> Get(string versionGuid)
         {
-            string pkgManifestUrl = RobloxDeployment.GetLocation($"/{versionGuid}-rbxPkgManifest.txt");
-            var pkgManifestData = await App.HttpClient.GetStringAsync(pkgManifestUrl);
+            //string pkgManifestUrl = RobloxDeployment.GetLocation($"/version"); // stub
+            //var pkgManifestData = await App.HttpClient.GetStringAsync(pkgManifestUrl);
+            // bigger stub, ughhhh
+            var pkgManifestData = "v0\r\nredist.zip\r\n00000000000000000000000000000000\r\n10485760\r\n15728640\r\nHexagon.zip\r\n00000000000000000000000000000000\r\n10485760\r\n15728640\r\nLibraries.zip\r\n00000000000000000000000000000000\r\n10485760\r\n15728640\r\ncontent-fonts.zip\r\n00000000000000000000000000000000\r\n10485760\r\n15728640\r\ncontent-music.zip\r\n00000000000000000000000000000000\r\n10485760\r\n15728640\r\ncontent-particles.zip\r\n00000000000000000000000000000000\r\n10485760\r\n15728640\r\ncontent-sky.zip\r\n00000000000000000000000000000000\r\n10485760\r\n15728640\r\ncontent-sounds.zip\r\n00000000000000000000000000000000\r\n10485760\r\n15728640\r\ncontent-textures.zip\r\n00000000000000000000000000000000\r\n10485760\r\n15728640\r\ncontent-textures2.zip\r\n00000000000000000000000000000000\r\n10485760\r\n15728640\r\ncontent-textures3.zip\r\n00000000000000000000000000000000\r\n10485760\r\n15728640\r\ncontent-terrain.zip\r\n00000000000000000000000000000000\r\n10485760\r\n15728640\r\nshaders.zip\r\n00000000000000000000000000000000\r\n10485760\r\n15728640\r\n";
 
             return new PackageManifest(pkgManifestData);
         }

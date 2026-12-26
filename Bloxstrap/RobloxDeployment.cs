@@ -10,10 +10,11 @@
         // a list of roblox deployment locations that we check for, in case one of them don't work
         private static List<string> BaseUrls = new()
         {
-            "https://setup.rbxcdn.com",
-            "https://setup-ak.rbxcdn.com",
-            "https://roblox-setup.cachefly.net",
-            "https://s3.amazonaws.com/setup.roblox.com"
+            "http://setup.hexagon.pw" // hexagon only has one setup, they don't use aws and i don't have the cloudflare link
+            //"https://setup.rbxcdn.com",
+            //"https://setup-ak.rbxcdn.com",
+            //"https://roblox-setup.cachefly.net",
+            //"https://s3.amazonaws.com/setup.hexagon.pw"
         };
 
         private static string? _baseUrl = null;
@@ -89,19 +90,27 @@
             }
             else
             {
-                string path = $"/v2/client-version/WindowsPlayer/channel/{channel}";
+                /* hexagon bootstrapper current version dates thingy works like this:
+                 * version - 2015
+                 * version2012 - 2012
+                 * version2013 - 2013
+                 * version2014 - 2014
+                 * 
+                 * strange thing is that they're hosted in a cloudflare bucket so it DOWNLOADS instead like showing like aws
+                 * currently we have no multi-client support so we're using 2015 as it is the most popular. sorry not sorry!
+                 */
+                string path = $"/version";//$"/v2/client-version/WindowsPlayer/channel/{channel}";
                 HttpResponseMessage deployInfoResponse;
 
                 try
                 {
-                    deployInfoResponse = await App.HttpClient.GetAsync("https://clientsettingscdn.roblox.com" + path);
+                    deployInfoResponse = await App.HttpClient.GetAsync("https://setup.hexagon.pw" + path);
                 }
                 catch (Exception ex)
                 {
-                    App.Logger.WriteLine(LOG_IDENT, "Failed to contact clientsettingscdn! Falling back to clientsettings...");
+                    App.Logger.WriteLine(LOG_IDENT, "Failed to contact setup! Cannot install client!!");
                     App.Logger.WriteException(LOG_IDENT, ex);
-
-                    deployInfoResponse = await App.HttpClient.GetAsync("https://clientsettings.roblox.com" + path);
+                    deployInfoResponse = await App.HttpClient.GetAsync("https://clientsettings.hexagon.pw" + path); // this will not work, cheeky hack
                 }
 
                 string rawResponse = await deployInfoResponse.Content.ReadAsStringAsync();
@@ -122,7 +131,15 @@
                     throw new HttpResponseException(deployInfoResponse);
                 }
 
-                clientVersion = JsonSerializer.Deserialize<ClientVersion>(rawResponse)!;
+                //clientVersion = JsonSerializer.Deserialize<ClientVersion>(rawResponse)!;
+                clientVersion = new ClientVersion
+                { // these are dummy responses, other than Version. shouldn't impact anything right???
+                    Version = "0.000.0.0000000",
+                    IsBehindDefaultChannel = true,
+                    Timestamp = DateTime.UtcNow,
+                    BootstrapperVersion = "no",
+                    VersionGuid = rawResponse
+                };
             }
 
             // check if channel is behind LIVE
@@ -142,14 +159,15 @@
                 string manifestUrl = GetLocation($"/{clientVersion.VersionGuid}-rbxPkgManifest.txt", channel);
 
                 // get an approximate deploy time from rbxpkgmanifest's last modified date
-                HttpResponseMessage pkgResponse = await App.HttpClient.GetAsync(manifestUrl);
+                //HttpResponseMessage pkgResponse = await App.HttpClient.GetAsync(manifestUrl);
 
-                if (pkgResponse.Content.Headers.TryGetValues("last-modified", out var values))
-                {
-                    string lastModified = values.First();
-                    App.Logger.WriteLine(LOG_IDENT, $"{manifestUrl} - Last-Modified: {lastModified}");
-                    clientVersion.Timestamp = DateTime.Parse(lastModified).ToLocalTime();
-                }
+                //if (pkgResponse.Content.Headers.TryGetValues("last-modified", out var values))
+                //{
+                //    string lastModified = values.First();
+                //    App.Logger.WriteLine(LOG_IDENT, $"{manifestUrl} - Last-Modified: {lastModified}");
+                //    clientVersion.Timestamp = DateTime.Parse(lastModified).ToLocalTime();
+                //}
+                App.Logger.WriteLine(LOG_IDENT, $"{manifestUrl} - Last-Modified: no idea man");
             }
 
             ClientVersionCache[channel] = clientVersion;

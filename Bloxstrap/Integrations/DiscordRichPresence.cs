@@ -131,7 +131,7 @@ namespace Bloxstrap.Integrations
                 else
                 {
                     if (presenceData.SmallImage.AssetId is not null)
-                        _currentPresence.Assets.SmallImageKey = $"https://assetdelivery.roblox.com/v1/asset/?id={presenceData.SmallImage.AssetId}";
+                        _currentPresence.Assets.SmallImageKey = $"https://assetdelivery.hexagon.pw/v1/asset/?id={presenceData.SmallImage.AssetId}";
 
                     if (presenceData.SmallImage.HoverText is not null)
                         _currentPresence.Assets.SmallImageText = presenceData.SmallImage.HoverText;
@@ -152,7 +152,7 @@ namespace Bloxstrap.Integrations
                 else
                 {
                     if (presenceData.LargeImage.AssetId is not null)
-                        _currentPresence.Assets.LargeImageKey = $"https://assetdelivery.roblox.com/v1/asset/?id={presenceData.LargeImage.AssetId}";
+                        _currentPresence.Assets.LargeImageKey = $"https://assetdelivery.hexagon.pw/v1/asset/?id={presenceData.LargeImage.AssetId}";
 
                     if (presenceData.LargeImage.HoverText is not null)
                         _currentPresence.Assets.LargeImageText = presenceData.LargeImage.HoverText;
@@ -194,7 +194,7 @@ namespace Bloxstrap.Integrations
 
             App.Logger.WriteLine(LOG_IDENT, $"Setting presence for Place ID {placeId}");
 
-            var universeIdResponse = await Http.GetJson<UniverseIdResponse>($"https://apis.roblox.com/universes/v1/places/{placeId}/universe");
+            var universeIdResponse = await Http.GetJson<UniverseIdResponse>($"https://apis.hexagon.pw/universes/v1/places/{placeId}/universe");
             if (universeIdResponse is null)
             {
                 App.Logger.WriteLine(LOG_IDENT, "Could not get Universe ID!");
@@ -210,7 +210,7 @@ namespace Bloxstrap.Integrations
 
             _currentUniverseId = universeId;
 
-            var gameDetailResponse = await Http.GetJson<ApiArrayResponse<GameDetailResponse>>($"https://games.roblox.com/v1/games?universeIds={universeId}");
+            var gameDetailResponse = await Http.GetJson<ApiArrayResponse<GameDetailResponse>>($"https://games.hexagon.pw/v1/games?universeIds={universeId}");
             if (gameDetailResponse is null || !gameDetailResponse.Data.Any())
             {
                 App.Logger.WriteLine(LOG_IDENT, "Could not get Universe info!");
@@ -220,7 +220,7 @@ namespace Bloxstrap.Integrations
             GameDetailResponse universeDetails = gameDetailResponse.Data.ToArray()[0];
             App.Logger.WriteLine(LOG_IDENT, "Got Universe details");
 
-            var universeThumbnailResponse = await Http.GetJson<ApiArrayResponse<ThumbnailResponse>>($"https://thumbnails.roblox.com/v1/games/icons?universeIds={universeId}&returnPolicy=PlaceHolder&size=512x512&format=Png&isCircular=false");
+            var universeThumbnailResponse = await Http.GetJson<ApiArrayResponse<ThumbnailResponse>>($"https://thumbnails.hexagon.pw/v1/games/icons?universeIds={universeId}&returnPolicy=PlaceHolder&size=512x512&format=Png&isCircular=false");
             if (universeThumbnailResponse is null || !universeThumbnailResponse.Data.Any())
             {
                 App.Logger.WriteLine(LOG_IDENT, "Could not get Universe thumbnail info!");
@@ -245,7 +245,7 @@ namespace Bloxstrap.Integrations
             buttons.Add(new Button
             {
                 Label = "See game page",
-                Url = $"https://www.roblox.com/games/{placeId}"
+                Url = $"https://www.hexagon.pw/games/{placeId}"
             });
 
             if (!_activityWatcher.ActivityInGame || placeId != _activityWatcher.ActivityPlaceId)

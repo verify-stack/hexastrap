@@ -11,14 +11,15 @@ namespace Bloxstrap
         private static readonly IReadOnlyDictionary<string, string> UriKeyArgMap = new Dictionary<string, string>()
         {
             // excluding roblox-player and launchtime
-            { "launchmode", "--" },
+            // hexagon-player:1+launchmode:play+gameinfo:01a2b3b4-239c-7351-8695-db1e9d17dc81+placelauncherurl:http%3A%2F%2Fhexagon.pw%2Fgame%2FJoin.ashx%3Fjobid%3Dde2d4aef-1acb-4a45-a8e1-41d80b996a5f%26ticket%3D01a2b3b4-239e-704e-9030-9e205961efa8+version:2015
+            //{ "launchmode", "--" },
             { "gameinfo", "-t " },
             { "placelauncherurl", "-j "},
-            { "launchtime", "--launchtime=" },
-            { "browsertrackerid", "-b " },
-            { "robloxLocale", "--rloc " },
-            { "gameLocale", "--gloc " },
-            { "channel", "-channel " }
+            //{ "launchtime", "--launchtime=" },
+            //{ "browsertrackerid", "-b " },
+            //{ "robloxLocale", "--rloc " },
+            //{ "gameLocale", "--gloc " },
+            //{ "channel", "-channel " }
         };
 
         public static string ParseUri(string protocol)

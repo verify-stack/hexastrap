@@ -15,38 +15,34 @@ namespace Bloxstrap
         // TODO - there ideally should be a less static way to do this that's not hardcoded?
         private static readonly IReadOnlyDictionary<string, string> PackageDirectories = new Dictionary<string, string>()
         {
-            { "RobloxApp.zip",                 @"" },
+            { "Hexagon.zip",                 @"" },
+            { "redist.zip",                       @"" },
+            { "Libraries.zip",                       @"" },
             { "shaders.zip",                   @"shaders\" },
-            { "ssl.zip",                       @"ssl\" },
 
-            // the runtime installer is only extracted if it needs installing
-            { "WebView2.zip",                  @"" },
-            { "WebView2RuntimeInstaller.zip",  @"WebView2RuntimeInstaller\" },
-
-            { "content-avatar.zip",            @"content\avatar\" },
-            { "content-configs.zip",           @"content\configs\" },
+            { "content-music.zip",            @"content\music\" },
+            { "content-particles.zip",           @"content\particles\" },
             { "content-fonts.zip",             @"content\fonts\" },
             { "content-sky.zip",               @"content\sky\" },
             { "content-sounds.zip",            @"content\sounds\" },
             { "content-textures2.zip",         @"content\textures\" },
-            { "content-models.zip",            @"content\models\" },
-
+            { "content-textures.zip",            @"content\textures\" },
             { "content-textures3.zip",         @"PlatformContent\pc\textures\" },
             { "content-terrain.zip",           @"PlatformContent\pc\terrain\" },
-            { "content-platform-fonts.zip",    @"PlatformContent\pc\fonts\" },
+            //{ "content-platform-fonts.zip",    @"PlatformContent\pc\fonts\" },
 
-            { "extracontent-luapackages.zip",  @"ExtraContent\LuaPackages\" },
-            { "extracontent-translations.zip", @"ExtraContent\translations\" },
-            { "extracontent-models.zip",       @"ExtraContent\models\" },
-            { "extracontent-textures.zip",     @"ExtraContent\textures\" },
-            { "extracontent-places.zip",       @"ExtraContent\places\" },
+            //{ "extracontent-luapackages.zip",  @"ExtraContent\LuaPackages\" },
+            //{ "extracontent-translations.zip", @"ExtraContent\translations\" },
+            //{ "extracontent-models.zip",       @"ExtraContent\models\" },
+            //{ "extracontent-textures.zip",     @"ExtraContent\textures\" },
+            //{ "extracontent-places.zip",       @"ExtraContent\places\" },
         };
 
         private const string AppSettings =
             "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n" +
             "<Settings>\r\n" +
             "	<ContentFolder>content</ContentFolder>\r\n" +
-            "	<BaseUrl>http://www.roblox.com</BaseUrl>\r\n" +
+            "	<BaseUrl>http://www.hexagon.pw</BaseUrl>\r\n" +
             "</Settings>\r\n";
 
         private readonly CancellationTokenSource _cancelTokenSource = new();
@@ -132,7 +128,7 @@ namespace Bloxstrap
                 string message = $"It's possible that something is preventing {App.ProjectName} from connecting to the internet. Please check and try again.";
 
                 if (ex.GetType() == typeof(HttpResponseException))
-                    message = "Roblox may be down right now. See status.roblox.com for more information. Please try again later.";
+                    message = "Roblox may be down right now. See status.hexagon.pw for more information. Please try again later.";
                 else if (ex.GetType() == typeof(TaskCanceledException))
                     message = "Bloxstrap timed out when trying to connect to three different Roblox deployment mirrors, indicating a poor internet connection. Please try again later.";
                 else if (ex.GetType() == typeof(AggregateException))
@@ -295,7 +291,7 @@ namespace Bloxstrap
 
             if (_launchCommandLine == "--app" && App.Settings.Prop.UseDisableAppPatch)
             {
-                Utilities.ShellExecute("https://www.roblox.com/games");
+                Utilities.ShellExecute("https://www.hexagon.pw/games");
                 Dialog?.CloseBootstrapper();
                 return;
             }
@@ -339,7 +335,7 @@ namespace Bloxstrap
 
             App.Logger.WriteLine(LOG_IDENT, $"Started Roblox (PID {gameClientPid})");
 
-            using (SystemEvent startEvent = new("www.roblox.com/robloxStartedEvent"))
+            using (SystemEvent startEvent = new("www.hexagon.pw/robloxStartedEvent"))
             {
                 bool startEventFired = await startEvent.WaitForEvent();
 
@@ -513,8 +509,8 @@ namespace Bloxstrap
             // this doesn't go under register, so we check every launch
             // just in case the stock bootstrapper changes it back
 
-            ProtocolHandler.Register("roblox", "Roblox", Paths.Application);
-            ProtocolHandler.Register("roblox-player", "Roblox", Paths.Application);
+            //ProtocolHandler.Register("roblox", "Roblox", Paths.Application);
+            ProtocolHandler.Register("hexagon-player", "Hexagon", Paths.Application);
 
             // in case the user is reinstalling
             if (File.Exists(Paths.Application) && App.IsFirstRun)
@@ -543,14 +539,14 @@ namespace Bloxstrap
                     File.Delete(oldMenuShortcut);
             }
 
-            Utility.Shortcut.Create(Paths.Application, "", Path.Combine(Paths.StartMenu, "Play Roblox.lnk"));
+            Utility.Shortcut.Create(Paths.Application, "", Path.Combine(Paths.StartMenu, "Play Hexagon.lnk"));
             Utility.Shortcut.Create(Paths.Application, "-menu", Path.Combine(Paths.StartMenu, $"{App.ProjectName} Menu.lnk"));
 
             if (App.Settings.Prop.CreateDesktopIcon)
             {
                 try
                 {
-                    Utility.Shortcut.Create(Paths.Application, "", Path.Combine(Paths.Desktop, "Play Roblox.lnk"));
+                    Utility.Shortcut.Create(Paths.Application, "", Path.Combine(Paths.Desktop, "Play Hexagon.lnk"));
 
                     // one-time toggle, set it back to false
                     App.Settings.Prop.CreateDesktopIcon = false;
@@ -688,22 +684,22 @@ namespace Bloxstrap
             bool robloxStillInstalled = true;
 
             // check if stock bootstrapper is still installed
-            RegistryKey? bootstrapperKey = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\roblox-player");
+            RegistryKey? bootstrapperKey = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\hexagon-player");
             if (bootstrapperKey is null)
             {
-                ProtocolHandler.Unregister("roblox");
-                ProtocolHandler.Unregister("roblox-player");
+                //ProtocolHandler.Unregister("roblox");
+                ProtocolHandler.Unregister("hexagon-player");
 
-                robloxStillInstalled = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\roblox-studio") is not null;
+                robloxStillInstalled = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\hexagon-studio") is not null;
             }
             else
             {
                 // revert launch uri handler to stock bootstrapper
 
-                string bootstrapperLocation = (string?)bootstrapperKey.GetValue("InstallLocation") + "RobloxPlayerLauncher.exe";
+                string bootstrapperLocation = (string?)bootstrapperKey.GetValue("InstallLocation") + "HexagonPlayerLauncher.exe";
 
-                ProtocolHandler.Register("roblox", "Roblox", bootstrapperLocation);
-                ProtocolHandler.Register("roblox-player", "Roblox", bootstrapperLocation);
+                //ProtocolHandler.Register("roblox", "Roblox", bootstrapperLocation);
+                ProtocolHandler.Register("hexagon-player", "Roblox", bootstrapperLocation);
             }
 
             // if the folder we're installed to does not end with "Bloxstrap", we're installed to a user-selected folder
@@ -868,7 +864,7 @@ namespace Bloxstrap
                 // let's take this opportunity to delete any packages we don't need anymore
                 foreach (string filename in cachedPackages)
                 {
-                    if (!_versionPackageManifest.Exists(package => filename.Contains(package.Signature)))
+                    if (!_versionPackageManifest.Exists(package => filename.Contains(package.Name)))
                     {
                         App.Logger.WriteLine(LOG_IDENT, $"Deleting unused package {filename}");
                         
@@ -1302,9 +1298,9 @@ namespace Bloxstrap
             if (_cancelFired)
                 return;
 
-            string packageUrl = RobloxDeployment.GetLocation($"/{_latestVersionGuid}-{package.Name}");
-            string packageLocation = Path.Combine(Paths.Downloads, package.Signature);
-            string robloxPackageLocation = Path.Combine(Paths.LocalAppData, "Roblox", "Downloads", package.Signature);
+            string packageUrl = RobloxDeployment.GetLocation($"/{_latestVersionGuid}/{package.Name}"); // sushi, i hope you die in a ditch WHAT IS THIISSSSS
+            string packageLocation = Path.Combine(Paths.Downloads, package.Name);
+            string robloxPackageLocation = Path.Combine(Paths.LocalAppData, "Roblox", "Downloads", package.Name);
 
             if (File.Exists(packageLocation))
             {
@@ -1385,8 +1381,8 @@ namespace Bloxstrap
                         UpdateProgressBar();
                     }
                     
-                    if (MD5Hash.FromStream(fileStream) != package.Signature)
-                        throw new Exception("Signature does not match!");
+                    //if (MD5Hash.FromStream(fileStream) != package.Signature)
+                    //    throw new Exception("Signature does not match!");
 
                     App.Logger.WriteLine(LOG_IDENT, $"Finished downloading! ({totalBytesRead} bytes total)");
                     break;
@@ -1424,7 +1420,7 @@ namespace Bloxstrap
             if (_cancelFired)
                 return;
 
-            string packageLocation = Path.Combine(Paths.Downloads, package.Signature);
+            string packageLocation = Path.Combine(Paths.Downloads, package.Name);
             string packageFolder = Path.Combine(_versionFolder, PackageDirectories[package.Name]);
 
             App.Logger.WriteLine(LOG_IDENT, $"Reading {package.Name}...");
@@ -1451,16 +1447,20 @@ namespace Bloxstrap
                 if (directory is not null)
                     Directory.CreateDirectory(directory);
 
+                // you dork, hexagon doesn't have fucking rbxmanifest
+                // sushi you bastard, MAKE CLIENT DEPLOYMENT STANDARD YOU NUMBBRAINED CREATURE
+                // here i am searching for references for files, because of shitty 404s
+                // i'm forced to do shitty hacks and stubs
                 var fileManifest = _versionFileManifest.FirstOrDefault(x => x.Name == Path.Combine(PackageDirectories[package.Name], entry.FullName));
                 string? signature = fileManifest?.Signature;
 
-                if (File.Exists(extractPath))
-                {
-                    if (signature is not null && MD5Hash.FromFile(extractPath) == signature)
-                        continue;
+                //if (File.Exists(extractPath))
+                //{
+                //    if (signature is not null && MD5Hash.FromFile(extractPath) == signature)
+                //        continue;
 
-                    File.Delete(extractPath);
-                }
+                //    File.Delete(extractPath);
+                //}
 
                 bool retry = false;
 
@@ -1470,13 +1470,13 @@ namespace Bloxstrap
                     using var fileStream = new FileStream(extractPath, FileMode.Create, FileAccess.ReadWrite, FileShare.None, bufferSize: 0x1000);
                     await entryStream.CopyToAsync(fileStream);
 
-                    if (signature is not null && MD5Hash.FromStream(fileStream) != signature)
-                    {
-                        if (retry)
-                            throw new AssertionException($"Checksum of {entry.FullName} post-extraction did not match manifest");
+                    //if (signature is not null && MD5Hash.FromStream(fileStream) != signature)
+                    //{
+                    //    if (retry)
+                    //        throw new AssertionException($"Checksum of {entry.FullName} post-extraction did not match manifest");
 
-                        retry = true;
-                    }
+                    //    retry = true;
+                    //}
                 }
                 while (retry);
 
@@ -1497,7 +1497,7 @@ namespace Bloxstrap
 
             await DownloadPackage(package);
 
-            using ZipArchive archive = ZipFile.OpenRead(Path.Combine(Paths.Downloads, package.Signature));
+            using ZipArchive archive = ZipFile.OpenRead(Path.Combine(Paths.Downloads, package.Name));
 
             ZipArchiveEntry? entry = archive.Entries.FirstOrDefault(x => x.FullName == fileName);
 
