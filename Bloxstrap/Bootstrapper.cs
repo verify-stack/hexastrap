@@ -114,7 +114,7 @@ namespace Bloxstrap
 
             App.Logger.WriteLine(LOG_IDENT, "Performing connectivity check...");
 
-            SetStatus("Connecting to Roblox...");
+            SetStatus("Connecting to Hexagon...");
 
             try
             {
@@ -128,9 +128,9 @@ namespace Bloxstrap
                 string message = $"It's possible that something is preventing {App.ProjectName} from connecting to the internet. Please check and try again.";
 
                 if (ex.GetType() == typeof(HttpResponseException))
-                    message = "Roblox may be down right now. See status.hexagon.pw for more information. Please try again later.";
+                    message = "Hexagon may be down right now. Check hexagon.pw without any VPNs or proxies to see if it works. Please try again later.";
                 else if (ex.GetType() == typeof(TaskCanceledException))
-                    message = "Bloxstrap timed out when trying to connect to three different Roblox deployment mirrors, indicating a poor internet connection. Please try again later.";
+                    message = "Hexastrap timed out when trying to connect to the Hexagon deployment server, indicating a poor internet connection. Please try again later.";
                 else if (ex.GetType() == typeof(AggregateException))
                     ex = ex.InnerException!;
 
@@ -287,7 +287,7 @@ namespace Bloxstrap
         {
             const string LOG_IDENT = "Bootstrapper::StartRoblox";
 
-            SetStatus("Starting Roblox...");
+            SetStatus("Starting Hexagon...");
 
             if (_launchCommandLine == "--app" && App.Settings.Prop.UseDisableAppPatch)
             {
@@ -311,13 +311,14 @@ namespace Bloxstrap
             }
 
             _launchCommandLine = _launchCommandLine.Replace("LAUNCHTIMEPLACEHOLDER", DateTimeOffset.Now.ToUnixTimeMilliseconds().ToString());
+            _launchCommandLine += " -a \"http://www.hexagon.pw/Login/Negotiate.ashx\"";
 
-            _launchCommandLine += " -channel ";
+            //_launchCommandLine += " -channel ";
 
-            if (App.Settings.Prop.Channel.ToLowerInvariant() == RobloxDeployment.DefaultChannel.ToLowerInvariant())
-                _launchCommandLine += "production";
-            else
-                _launchCommandLine += App.Settings.Prop.Channel.ToLowerInvariant();
+            //if (App.Settings.Prop.Channel.ToLowerInvariant() == RobloxDeployment.DefaultChannel.ToLowerInvariant())
+            //    _launchCommandLine += "production";
+            //else
+            //    _launchCommandLine += App.Settings.Prop.Channel.ToLowerInvariant();
 
             // whether we should wait for roblox to exit to handle stuff in the background or clean up after roblox closes
             bool shouldWait = false;
@@ -786,7 +787,7 @@ namespace Bloxstrap
             
             _isInstalling = true;
 
-            SetStatus(FreshInstall ? "Installing Roblox..." : "Upgrading Roblox...");
+            SetStatus(FreshInstall ? "Installing Hexagon..." : "Upgrading Hexagon...");
 
             Directory.CreateDirectory(Paths.Base);
             Directory.CreateDirectory(Paths.Downloads);
@@ -800,7 +801,7 @@ namespace Bloxstrap
             if (Filesystem.GetFreeDiskSpace(Paths.Base) < totalSizeRequired)
             {
                 Controls.ShowMessageBox(
-                    $"{App.ProjectName} does not have enough disk space to download and install Roblox. Please free up some disk space and try again.", 
+                    $"{App.ProjectName} does not have enough disk space to download and install Hexagon. Please free up some disk space and try again.", 
                     MessageBoxImage.Error
                 );
 
@@ -843,7 +844,7 @@ namespace Bloxstrap
             if (Dialog is not null)
             {
                 Dialog.ProgressStyle = ProgressBarStyle.Marquee;
-                SetStatus("Configuring Roblox...");
+                SetStatus("Configuring Hexagon...");
             }
 
             // wait for all packages to finish extracting, with an exception for the webview2 runtime installer
@@ -1015,7 +1016,7 @@ namespace Bloxstrap
                 return;
             }
 
-            SetStatus("Applying Roblox modifications...");
+            SetStatus("Applying Hexagon modifications...");
 
             // set executable flags for fullscreen optimizations
             App.Logger.WriteLine(LOG_IDENT, "Checking executable flags...");
@@ -1075,14 +1076,14 @@ namespace Bloxstrap
             // cursors
             await CheckModPreset(App.Settings.Prop.CursorType == CursorType.From2006, new Dictionary<string, string>
             {
-                { @"content\textures\Cursors\KeyboardMouse\ArrowCursor.png",    "Cursor.From2006.ArrowCursor.png" },
-                { @"content\textures\Cursors\KeyboardMouse\ArrowFarCursor.png", "Cursor.From2006.ArrowFarCursor.png" }
+                { @"content\textures\ArrowCursor.png",    "Cursor.From2006.ArrowCursor.png" },
+                { @"content\textures\ArrowFarCursor.png", "Cursor.From2006.ArrowFarCursor.png" }
             });
 
             await CheckModPreset(App.Settings.Prop.CursorType == CursorType.From2013, new Dictionary<string, string>
             {
-                { @"content\textures\Cursors\KeyboardMouse\ArrowCursor.png",    "Cursor.From2013.ArrowCursor.png" },
-                { @"content\textures\Cursors\KeyboardMouse\ArrowFarCursor.png", "Cursor.From2013.ArrowFarCursor.png" }
+                { @"content\textures\ArrowCursor.png",    "Cursor.From2013.ArrowCursor.png" },
+                { @"content\textures\ArrowFarCursor.png", "Cursor.From2013.ArrowFarCursor.png" }
             });
 
             // character sounds

@@ -62,7 +62,7 @@ namespace Bloxstrap
                     continue;
                 }
 
-                commandLine.Append(UriKeyArgMap[key] + val + " ");
+                commandLine.Append(UriKeyArgMap[key] + "\"" + val + "\"" + " ");
             }
 
             if (!channelArgPresent)
