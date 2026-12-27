@@ -1,4 +1,4 @@
-# <img src="https://github.com/pizzaboxer/bloxstrap/raw/main/Images/Hexastrap.png" width="48"/> Hexastrap
+# <img src="https://github.com/verify-stack/hexastrap/raw/main/Images/Hexastrap.png" width="48"/> Hexastrap
 [![License](https://img.shields.io/github/license/verify-stack/hexastrap)](https://github.com/verify-stack/hexastrap/blob/main/LICENSE)
 [![Downloads](https://img.shields.io/github/downloads/verify-stack/hexastrap/latest/total?color=981bfe)](https://github.com/verify-stack/hexastrap/releases)
 
