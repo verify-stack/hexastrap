@@ -7,9 +7,9 @@ An open-source, feature-packed alternative bootstrapper for Hexagon. Sadly it on
 This a drop-in replacement for the stock Hexagon bootstrapper, working more or less how you'd expect it to, while providing additional useful features. This does not touch or modify the game client itself, it's just a launcher! So don't worry, there's practically no risk of being banned for using this.
 
 ## Checklist
-* [] Multi-client support (2012, 2013, 2014, 2015)
-* [] Custom launcher editor
-* [] Themes
+* [ ] Multi-client support (2012, 2013, 2014, 2015)
+* [ ] Custom launcher editor
+* [ ] Themes
 
 ## Special thanks
 * [@MaximumADHD](https://github.com/MaximumADHD) - Initially inspiring the idea for Bloxstrap/Corestrap with [Roblox Studio Mod Manager](https://github.com/MaximumADHD/Roblox-Studio-Mod-Manager).
