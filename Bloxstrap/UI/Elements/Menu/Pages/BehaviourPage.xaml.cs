@@ -27,10 +27,5 @@ namespace Bloxstrap.UI.Elements.Menu.Pages
             DataContext = new BehaviourViewModel();
             InitializeComponent();
         }
-
-        private void ToggleSwitch_Checked(object sender, RoutedEventArgs e)
-        {
-
-        }
     }
 }
